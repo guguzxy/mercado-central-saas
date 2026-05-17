@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<style>
+    .box-vintage {
+        max-width: 550px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 40px;
+        border: 1px solid #e3e5e2;
+        box-shadow: 0 4px 12px rgba(27, 51, 34, 0.03); /* Sombra curtíssima */
+    }
+
+    .box-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .box-vintage p {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .box-vintage label {
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        color: #1b3322;
+        margin-bottom: 8px;
+    }
+
+    .box-vintage input,
+    .box-vintage select {
+        padding: 12px;
+        font-size: 0.95rem;
+        border: 1px solid #c9cdca;
+        background-color: #fafbfa;
+        color: #2c302e;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .box-vintage input:focus {
+        border-color: #b58953; /* Foco dourado */
+        background-color: #ffffff;
+    }
+
+    .btn-vintage {
+        width: 100%;
+        padding: 14px;
+        background-color: #1b3322; /* Botão verde-oliva */
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border: none;
+        border-top: 2px solid #b58953; /* Detalhe dourado no topo do botão */
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 15px;
+    }
+
+    .btn-vintage:hover {
+        background-color: #2c4d36;
+    }
+</style>
+
+<div class="box-vintage">
+    <h2 class="box-title">{{ titulo }}</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-vintage">Salvar no Registro</button>
+    </form>
+</div>
+{% endblock %}

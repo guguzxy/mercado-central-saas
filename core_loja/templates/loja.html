@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<style>
+    .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        font-weight: 700;
+        border-bottom: 1px solid #e3e5e2;
+        padding-bottom: 10px;
+    }
+
+    .table-vintage {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border: 1px solid #e3e5e2;
+    }
+
+    .table-vintage th {
+        background-color: #fafdfa;
+        color: #1b3322;
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        text-align: left;
+        padding: 16px 24px;
+        border-bottom: 2px solid #b58953; /* Linha dourada dividindo o topo */
+    }
+
+    .table-vintage td {
+        padding: 18px 24px;
+        font-size: 0.95rem;
+        border-bottom: 1px solid #f0f1ef;
+        color: #3b403d;
+    }
+
+    .table-vintage tr:hover td {
+        background-color: #fdfdfb;
+    }
+
+    .price-tag {
+        font-weight: 600;
+        color: #1b3322;
+        text-align: right;
+    }
+    
+    .text-right { text-align: right !important; }
+</style>
+
+<h2 class="page-title">Estoque de Itens</h2>
+
+<table class="table-vintage">
+    <thead>
+        <tr>
+            <th>Descrição do Artigo</th>
+            <th class="text-right">Preço</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in produtos %}
+            <tr>
+                <td style="font-style: italic;">{{ p.nome }}</td>
+                <td class="price-tag">R$ {{ p.preco }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="2" style="text-align: center; color: #8a908c; padding: 40px;">
+                    Nenhum artigo catalogado neste empório.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
